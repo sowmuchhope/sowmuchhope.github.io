@@ -244,6 +244,97 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+/* Index hero image carousel */
+
+/* Outer container to frame the carousel */
+.carousel {
+  /*width: 100%;*/
+  /*max-width: 600px;*/ /* Adjust to fit your layout */
+  position: relative;
+  margin: 0 auto;
+  overflow: hidden; /* Hides anything overflowing outside the frame */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* The horizontal scrolling track */
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  
+  /* Hides the scrollbar for a cleaner look */
+  scrollbar-width: none; /* Firefox */
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Individual slides */
+.carousel-slide {
+  flex: 0 0 100%; /* Takes up 100% of the carousel width */
+  width: 100%;
+  scroll-snap-align: start;
+}
+
+.carousel-slide img {
+  /*width: 100%;*/
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  font-size: 18px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+  transition: background-color 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Specific positioning for left and right arrows */
+.carousel-btn.prev {
+  left: 10px;
+}
+
+.carousel-btn.next {
+  right: 10px;
+}
+
+
+.flyer-download-btn {
+  display: inline-block;
+  background-color: #1A365D; /* Deep navy brand background */
+  color: #FFFFFF; /* High-contrast white text */
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.flyer-download-btn:hover {
+  background-color: #2A4365; /* Slightly lighter shade on hover */
+}
+
+
+
+
+
 /* CSS Little People Infographic Icons */
 .css-person {
     display: flex;
