@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donate | Get Involved</title>
-
-    <!-- Standard Favicon -->
+    <title>Hover Dropdowns</title>
+	
+	<!-- Standard Favicon -->
     <link rel="icon" type="image/png" sizes="64x64" href="./images/favicon.png">
 
     <!-- Shortcut Icon for Older Browsers -->
@@ -19,27 +19,49 @@
     <link href="https://fonts.googleapis.com/css2?family=Crete+Round:ital@0;1&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 	
     <link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="hoverlinks.css">
+	
 </head>
 <body>
 
     <!-- MASTER HEADER -->
     <header>
-        <nav class="container">
-            <a href="index.html" class="logo-group">
+		<nav class="container smh-nav">
+			<a href="index.html" class="logo-group">
                 <img src="images/logo.png" alt="Sow Much Hope Logo" class="logo-img">
                 <div class="logo-text">
                     <span class="logo-title">Sow Much Hope</span>
-                    <span class="logo-tagline">Rooted in Service</span>
+                    <span class="logo-tagline">Mobile Food Pantry</span>
                 </div>
             </a>
-            <ul class="nav-links">
-                <li><a href="index.html" class="nav-item">Home</a></li>
-                <li><a href="about.html" class="nav-item">Our Mission</a></li>
-				<li><a href="team.html" class="nav-item">Our Team</a></li>
-                <li><a href="supporters.html" class="nav-item">Supporters</a></li>
-                <li><a href="donate.html" class="btn-donate-nav">Donate Now</a></li>
-            </ul>
-        </nav>
+			<div class="smh-nav-inner">
+				<button class="smh-mobile-toggle" id="smhMobileToggle" aria-expanded="true" aria-label="Toggle navigation menu">
+				  &#9776;
+				</button>
+
+			<ul class="nav-links smh-menu" id="smhMenu">
+				<li class="nav-item smh-menu-item">
+					<a class="nav-item smh-link" href="index.html">Home</a>
+				</li>
+				<li class="nav-item smh-menu-item">
+					<a class="nav-item smh-link" href="distributionDays.html">Distribution Days</a>
+				</li>
+				<li class="nav-item smh-menu-item">
+					<button class="smh-drop-btn" type="button" aria-expanded="false">
+						About Us <span class="smh-caret">&#9662;</span>
+					</button>
+						<ul class="nav-links smh-dropdown">
+						  <li class="nav-item smh-menu-item"><a href="about.html">Our Mission</a></li>
+						  <li class="nav-item smh-menu-item"><a href="team.html">Our Team</a></li>
+						  <li class="nav-item active smh-menu-item"><a href="supporters.html">Our Supporters</a></li>
+						</ul>
+				</li>			  
+				<li>
+					<a href="donate.html" class="btn-donate-nav">Donate Now</a>
+				</li>
+			</ul>
+		  </div>
+		</nav>
     </header>
 
 <!-- MAIN DONATION & ENGAGEMENT CONTENT -->
@@ -148,6 +170,46 @@
             <p>&copy; 2026 Sow Much Hope | EIN 42-3240153 | Veteran owned and operated 501(c)(3) Nonprofit Organization.</p>
         </div>			
     </footer>
+	<script>
+  (function () {
+    const mobileToggle = document.getElementById("smhMobileToggle");
+    const menu = document.getElementById("smhMenu");
+    const dropButtons = document.querySelectorAll(".smh-drop-btn");
 
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = menu.classList.toggle("mobile-open");
+      mobileToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    dropButtons.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const parentItem = btn.parentElement;
+        const willOpen = !parentItem.classList.contains("open");
+
+        // Close other open dropdowns first
+        document.querySelectorAll(".smh-menu-item.open").forEach((item) => {
+          if (item !== parentItem) {
+            item.classList.remove("open");
+            const otherBtn = item.querySelector(".smh-drop-btn");
+            if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        parentItem.classList.toggle("open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".smh-menu-item.open").forEach((item) => {
+        item.classList.remove("open");
+        const btn = item.querySelector(".smh-drop-btn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  })();
+</script>
 </body>
 </html>

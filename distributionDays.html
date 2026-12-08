@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hover Dropdowns</title>
+	
+	<!-- Standard Favicon -->
+    <link rel="icon" type="image/png" sizes="64x64" href="./images/favicon.png">
+
+    <!-- Shortcut Icon for Older Browsers -->
+    <link rel="shortcut icon" href="./images/favicon.png">
+
+    <!-- Apple Touch Icon (For iOS Home Screen Bookmarks) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+	
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crete+Round:ital@0;1&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	
+    <link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="hoverlinks.css">
+	
+<style>
+  .smh-gcal-wrap {
+    max-width: 960px;
+    margin: 2rem auto;
+  }
+  .smh-gcal-wrap iframe {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+  }
+  /* Show Month view on desktop, Agenda view on mobile */
+  .smh-gcal-mobile { display: none; }
+
+  @media (max-width: 640px) {
+    .smh-gcal-desktop { display: none; }
+    .smh-gcal-mobile { display: block; }
+  }
+</style>
+
+
+</head>
+<body>
+
+    <!-- MASTER HEADER -->
+    <header>
+		<nav class="container smh-nav">
+			<a href="index.html" class="logo-group">
+                <img src="images/logo.png" alt="Sow Much Hope Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-title">Sow Much Hope</span>
+                    <span class="logo-tagline">Mobile Food Pantry</span>
+                </div>
+            </a>
+			<div class="smh-nav-inner">
+				<button class="smh-mobile-toggle" id="smhMobileToggle" aria-expanded="true" aria-label="Toggle navigation menu">
+				  &#9776;
+				</button>
+
+			<ul class="nav-links smh-menu" id="smhMenu">
+				<li class="nav-item smh-menu-item">
+					<a class="nav-item smh-link" href="index.html">Home</a>
+				</li>
+				<li class="nav-item smh-menu-item">
+					<a class="nav-item active smh-link" href="distributionDays.html">Distribution Days</a>
+				</li>
+				<li class="nav-item smh-menu-item">
+					<button class="smh-drop-btn" type="button" aria-expanded="false">
+						About Us <span class="smh-caret">&#9662;</span>
+					</button>
+						<ul class="nav-links smh-dropdown">
+						  <li class="nav-item smh-menu-item"><a href="about.html">Our Mission</a></li>
+						  <li class="nav-item smh-menu-item"><a href="team.html">Our Team</a></li>
+						  <li class="nav-item smh-menu-item"><a href="supporters.html">Our Supporters</a></li>
+						</ul>
+				</li>			  
+				<li>
+					<a href="donate.html" class="btn-donate-nav">Donate Now</a>
+				</li>
+			</ul>
+		  </div>
+		</nav>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="sub-page-wrapper">
+		<div class="inner-page-card">
+            <h1 style="color: var(--brand-primary); font-size: 2.6rem; margin-top: 0; margin-bottom: 25px; font-weight: 800; line-height: 1.2;">Distribution Schedule</h1>
+            <div class="smh-gcal-wrap">
+			<!-- Desktop: Month View -->
+				<iframe
+				class="smh-gcal-desktop"
+				src="https://calendar.google.com/calendar/embed?src=c_c15adec1c19ad7679f1c467928607f5d6d402ec88956b8b4602c419a97ab3cf2%40group.calendar.google.com&ctz=America%2FNew_York&mode=Month&showTitle=0&showTabs=0&showCalendars=0""
+				height="650"
+				frameborder="0"
+				scrolling="no">
+				</iframe>
+
+				<!-- Mobile: Agenda List View -->
+				<iframe
+				class="smh-gcal-mobile"
+				src="https://calendar.google.com/calendar/embed?src=c_c15adec1c19ad7679f1c467928607f5d6d402ec88956b8b4602c419a97ab3cf2%40group.calendar.google.com&ctz=America%2FNew_York&mode=AGENDA&showTitle=0&showTabs=0&showCalendars=0""
+				height="480"
+				frameborder="0"
+				scrolling="no">
+				</iframe>
+			</div>
+        </div>
+    </main>
+
+    <!-- MASTER FOOTER -->
+    <footer>
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; border-bottom: 1px solid #423b30; padding-bottom: 40px;">
+            <!-- Column 1: About -->
+            <div style="flex: 1; min-width: 250px;">
+                <h3>Sow Much Hope</h3>
+                <p style="max-width: 300px;">Delivering vital everyday necessities, directly to families facing financial hardships in Mifflin, Juniata, and Dauphin counties of central PA.</p>
+            </div>
+            
+            <!-- Column 2: Contact Info -->
+            <div style="flex: 1; min-width: 250px;">
+                <h3>Quick Contact</h3>
+                <!--<p>Address: P.O. Box 127, McAlisterville, PA 17049</p>-->
+				<p>Address: 365 Cobel Path, McAlisterville, PA 17049</p>
+                <p>info@sowmuchhope.org | (717) 300-8881</p>
+            </div>
+
+			<!-- Update the Column 3 opening tag to include this class name -->
+			<div class="footer-badge-col" style="flex: 1; min-width: 200px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;">
+				<a href="https://therallypoint.co/b/sow-much-hope" target="_blank" rel="noopener"><img src="https://therallypoint.co/badge/sow-much-hope.svg?style=light" alt="Certified Service-Disabled Veteran-Owned Business" style="height: auto; max-width: 300px; margin-top: 5px; filter: brightness(1.4); opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'"></a>	
+			</div>
+        </div>
+
+
+        <!-- Bottom Copyright Row -->
+        <div class="container" style="padding-top: 20px; text-align: center; color: #a89f90;">
+            <p>&copy; 2026 Sow Much Hope | EIN 42-3240153 | Veteran owned and operated 501(c)(3) Nonprofit Organization.</p>
+        </div>			
+    </footer>
+	<script>
+  (function () {
+    const mobileToggle = document.getElementById("smhMobileToggle");
+    const menu = document.getElementById("smhMenu");
+    const dropButtons = document.querySelectorAll(".smh-drop-btn");
+
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = menu.classList.toggle("mobile-open");
+      mobileToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    dropButtons.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const parentItem = btn.parentElement;
+        const willOpen = !parentItem.classList.contains("open");
+
+        // Close other open dropdowns first
+        document.querySelectorAll(".smh-menu-item.open").forEach((item) => {
+          if (item !== parentItem) {
+            item.classList.remove("open");
+            const otherBtn = item.querySelector(".smh-drop-btn");
+            if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        parentItem.classList.toggle("open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".smh-menu-item.open").forEach((item) => {
+        item.classList.remove("open");
+        const btn = item.querySelector(".smh-drop-btn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  })();
+</script>
+</body>
+</html>
